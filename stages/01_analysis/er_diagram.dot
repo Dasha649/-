@@ -1,0 +1,28 @@
+digraph ER {
+graph [rankdir=LR,bgcolor="white",pad="0.3",nodesep="0.4",ranksep="0.65"];
+node [shape=plain,fontname="DejaVu Sans",fontsize=11];
+edge [fontname="DejaVu Sans",fontsize=10,color="#526578"];
+states [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="2" BGCOLOR="#dceaf5"><B>states</B></TD></TR><TR><TD ALIGN="LEFT">state_code PK</TD><TD ALIGN="LEFT">varchar(2)</TD></TR></TABLE>>];
+cities [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="2" BGCOLOR="#dceaf5"><B>cities</B></TD></TR><TR><TD ALIGN="LEFT">city_id PK</TD><TD ALIGN="LEFT">bigint</TD></TR><TR><TD ALIGN="LEFT">state_code FK</TD><TD ALIGN="LEFT">varchar(2)</TD></TR><TR><TD ALIGN="LEFT">city_name </TD><TD ALIGN="LEFT">text</TD></TR></TABLE>>];
+jobs [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="2" BGCOLOR="#dceaf5"><B>jobs</B></TD></TR><TR><TD ALIGN="LEFT">job_id PK</TD><TD ALIGN="LEFT">bigint</TD></TR><TR><TD ALIGN="LEFT">job_name </TD><TD ALIGN="LEFT">text</TD></TR></TABLE>>];
+clients [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="2" BGCOLOR="#dceaf5"><B>clients</B></TD></TR><TR><TD ALIGN="LEFT">client_id PK</TD><TD ALIGN="LEFT">bigint</TD></TR><TR><TD ALIGN="LEFT">client_token </TD><TD ALIGN="LEFT">char(64)</TD></TR><TR><TD ALIGN="LEFT">first_name </TD><TD ALIGN="LEFT">text</TD></TR><TR><TD ALIGN="LEFT">last_name </TD><TD ALIGN="LEFT">text</TD></TR><TR><TD ALIGN="LEFT">birth_date </TD><TD ALIGN="LEFT">date</TD></TR><TR><TD ALIGN="LEFT">city_id FK</TD><TD ALIGN="LEFT">bigint</TD></TR><TR><TD ALIGN="LEFT">postal_code </TD><TD ALIGN="LEFT">varchar(10)</TD></TR><TR><TD ALIGN="LEFT">job_id FK</TD><TD ALIGN="LEFT">bigint</TD></TR></TABLE>>];
+cards [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="2" BGCOLOR="#dceaf5"><B>cards</B></TD></TR><TR><TD ALIGN="LEFT">card_id PK</TD><TD ALIGN="LEFT">bigint</TD></TR><TR><TD ALIGN="LEFT">card_token </TD><TD ALIGN="LEFT">char(64)</TD></TR><TR><TD ALIGN="LEFT">client_id FK</TD><TD ALIGN="LEFT">bigint</TD></TR><TR><TD ALIGN="LEFT">last4 </TD><TD ALIGN="LEFT">char(4)</TD></TR></TABLE>>];
+merchants [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="2" BGCOLOR="#dceaf5"><B>merchants</B></TD></TR><TR><TD ALIGN="LEFT">merchant_id PK</TD><TD ALIGN="LEFT">bigint</TD></TR><TR><TD ALIGN="LEFT">merchant_name </TD><TD ALIGN="LEFT">text</TD></TR></TABLE>>];
+categories [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="2" BGCOLOR="#dceaf5"><B>categories</B></TD></TR><TR><TD ALIGN="LEFT">category_id PK</TD><TD ALIGN="LEFT">bigint</TD></TR><TR><TD ALIGN="LEFT">category_name </TD><TD ALIGN="LEFT">text</TD></TR></TABLE>>];
+transactions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="2" BGCOLOR="#dceaf5"><B>transactions</B></TD></TR><TR><TD ALIGN="LEFT">transaction_id PK</TD><TD ALIGN="LEFT">text</TD></TR><TR><TD ALIGN="LEFT">card_id FK</TD><TD ALIGN="LEFT">bigint</TD></TR><TR><TD ALIGN="LEFT">merchant_id FK</TD><TD ALIGN="LEFT">bigint</TD></TR><TR><TD ALIGN="LEFT">category_id FK</TD><TD ALIGN="LEFT">bigint</TD></TR><TR><TD ALIGN="LEFT">trans_at </TD><TD ALIGN="LEFT">timestamp</TD></TR><TR><TD ALIGN="LEFT">amount </TD><TD ALIGN="LEFT">numeric(14,2)</TD></TR></TABLE>>];
+audit_log [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="2" BGCOLOR="#dceaf5"><B>audit_log</B></TD></TR><TR><TD ALIGN="LEFT">audit_id PK</TD><TD ALIGN="LEFT">bigint</TD></TR><TR><TD ALIGN="LEFT">changed_at </TD><TD ALIGN="LEFT">timestamptz</TD></TR><TR><TD ALIGN="LEFT">actor </TD><TD ALIGN="LEFT">text</TD></TR><TR><TD ALIGN="LEFT">login_name </TD><TD ALIGN="LEFT">text</TD></TR><TR><TD ALIGN="LEFT">table_name </TD><TD ALIGN="LEFT">text</TD></TR><TR><TD ALIGN="LEFT">operation </TD><TD ALIGN="LEFT">text</TD></TR><TR><TD ALIGN="LEFT">old_data </TD><TD ALIGN="LEFT">jsonb</TD></TR><TR><TD ALIGN="LEFT">new_data </TD><TD ALIGN="LEFT">jsonb</TD></TR></TABLE>>];
+states -> cities [label="1 : N"];
+cities -> clients [label="1 : N"];
+jobs -> clients [label="1 : N"];
+clients -> cards [label="1 : N"];
+cards -> transactions [label="1 : N"];
+merchants -> transactions [label="1 : N"];
+categories -> transactions [label="1 : N"];
+clients -> audit_log [style=dashed,label="audit",constraint=false];
+cards -> audit_log [style=dashed,label="audit",constraint=false];
+transactions -> audit_log [style=dashed,label="audit",constraint=false];
+
+snapshot_versions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dceaf5"><B>snapshot_versions</B></TD></TR><TR><TD>version_id PK</TD></TR><TR><TD>published_at</TD></TR><TR><TD>row_count</TD></TR></TABLE>>];
+snapshot_rows [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dceaf5"><B>snapshot_rows</B></TD></TR><TR><TD>version_id PK FK</TD></TR><TR><TD>month PK</TD></TR><TR><TD>category_name PK</TD></TR><TR><TD>transaction_count</TD></TR><TR><TD>client_count</TD></TR><TR><TD>total_amount</TD></TR><TR><TD>avg_amount</TD></TR></TABLE>>];
+snapshot_versions -> snapshot_rows [label="1 : N"];
+}
