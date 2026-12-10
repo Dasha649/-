@@ -1,0 +1,35 @@
+{
+  "rows": 10000,
+  "columns": [
+    "trans_date_trans_time",
+    "cc_num",
+    "merchant",
+    "category",
+    "amt",
+    "first",
+    "last",
+    "city",
+    "state",
+    "zip",
+    "job",
+    "dob",
+    "trans_num"
+  ],
+  "blank_by_column": {
+    "trans_date_trans_time": 0,
+    "cc_num": 0,
+    "merchant": 0,
+    "category": 0,
+    "amt": 0,
+    "first": 0,
+    "last": 0,
+    "city": 0,
+    "state": 0,
+    "zip": 0,
+    "job": 0,
+    "dob": 0,
+    "trans_num": 0
+  },
+  "duplicate_trans_num": 0,
+  "meets_million": false
+}
