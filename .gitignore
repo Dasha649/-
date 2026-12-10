@@ -1,0 +1,9 @@
+data/*
+!data/README.md
+results/*
+!results/README.md
+.env
+.venv/
+__pycache__/
+*.pyc
+*.dump
