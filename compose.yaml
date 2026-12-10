@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: bank_cards
+      POSTGRES_USER: bank_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_demo_password}
+    ports:
+      - "127.0.0.1:5432:5432"
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements", "-c", "track_io_timing=on"]
+    volumes:
+      - bank_data:/var/lib/postgresql/data
+      - ./:/project:ro
+volumes:
+  bank_data:
