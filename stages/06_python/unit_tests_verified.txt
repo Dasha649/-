@@ -1,0 +1,9 @@
+test_bad_amount (__main__.TestNormalize.test_bad_amount) ... ok
+test_bad_key (__main__.TestNormalize.test_bad_key) ... ok
+test_repeat (__main__.TestNormalize.test_repeat) ... ok
+test_valid (__main__.TestNormalize.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
