@@ -1,0 +1,3 @@
+-- Data loading is done by Python: python stages/06_python/load_data.py data/fraudTrain.csv
+-- Demo data generation: python stages/00_dataset/demo_csv.py (10,000 rows, not final dataset).
+-- See stages/06_python/README.md for quality checks.
